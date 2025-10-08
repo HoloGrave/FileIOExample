@@ -1,8 +1,10 @@
 import javax.print.attribute.standard.Media;
+import java.io.BufferedReader;
+import java.io.FileReader;
+import java.util.ArrayList;
 
 public class ClientMenu {
-    int input;
-    MediaItem[] catalog;
+    static ArrayList<MediaItem> catalog;
 
 
     //Displays the menu - DONE
@@ -15,9 +17,35 @@ public class ClientMenu {
                 "0) Exit");
     };
 
-    //Attempt to load the catalog from a file - TODO
     public static void loadCatalog(){
-
+        try (BufferedReader br = new BufferedReader(new FileReader("catalog.csv"))){
+            String curLine = br.readLine();
+            //while loop to read each line until we reach null
+            while(curLine != null) {
+                //Split the string up into its part by the delimiter
+                String[] parts = curLine.split(",");
+                //identify what kind of object it is
+                //create the object
+                //add the object to the catalog
+                if(curLine.startsWith("BK")) {
+                    Book bk = new Book(parts[0],parts[1],parts[2],Integer.parseInt(parts[3]),Integer.parseInt(parts[4]));
+                    catalog.add(bk);
+                }
+                else if(curLine.startsWith("MV")) {
+                    Movie mv = new Movie(parts[0],parts[1],parts[2],Integer.parseInt(parts[3]),Integer.parseInt(parts[4]));
+                    catalog.add(mv);
+                }
+                else if(curLine.startsWith("AL")) {
+                    Album al = new Album(parts[0],parts[1],parts[2],Integer.parseInt(parts[3]),Integer.parseInt(parts[4]));
+                    catalog.add(al);
+                }
+                //read the next line
+                curLine = br.readLine();
+            }
+        }
+        catch(Exception e){
+            System.out.println("Error reading file in loadCatalog" + e.getMessage());
+        }
     }
 
     //Gets input from the user and returns it - TODO
@@ -25,6 +53,7 @@ public class ClientMenu {
     // we can convert it if need be, which we do
     public static String getInput(){
         String input = "-1";
+
         return input;
     }
 

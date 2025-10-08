@@ -24,11 +24,11 @@ public class Main {
 
         //--Beginning of program--
         ClientMenu.loadCatalog();
-        ClientMenu.displayMenu();
         //while input != 0
         int inputA = -1;
         Boolean done = false;
         while (inputA != 0) {
+            ClientMenu.displayMenu();
             //Integer.getInteger(String) will return null if given a letter, not error)
             inputA = Integer.getInteger(ClientMenu.getInput());
             ClientMenu.processInput(inputA);
