@@ -1,6 +1,7 @@
 public class MediaItem {
 
-    int id;
+    String id;
     String title;
     public void summary(){}
+    public String write(){return null;}
 }
