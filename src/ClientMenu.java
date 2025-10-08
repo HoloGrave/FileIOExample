@@ -6,7 +6,7 @@ public class ClientMenu {
 
 
     //Displays the menu - DONE
-    public void displayMenu(){
+    public static void displayMenu(){
         System.out.println(
                 "1) List all items\n" +
                 "2) Add item (Book/Movie/Album\n" +
@@ -16,18 +16,20 @@ public class ClientMenu {
     };
 
     //Attempt to load the catalog from a file - TODO
-    public void loadCatalog(){
+    public static void loadCatalog(){
 
     }
 
     //Gets input from the user and returns it - TODO
-    public int getInput(){
-        int input = -1;
+    //String because its more versatile than just a simple int
+    // we can convert it if need be, which we do
+    public static String getInput(){
+        String input = "-1";
         return input;
     }
 
     //Does different things depending on the input - TODO
-    public void processInput(int input){
+    public static void processInput(int input){
         //1)list all items - TODO
         //2)add item - TODO
         //3)save catalog to CSV - TODO

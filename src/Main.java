@@ -23,15 +23,31 @@ public class Main {
         */
 
         //--Beginning of program--
-        //Initialize client menu
-        //ClientMenu.loadCatalog();
-        //ClientMenu.displayMenu();
+        ClientMenu.loadCatalog();
+        ClientMenu.displayMenu();
         //while input != 0
-            //int input = ClientMenu.getInput();
-            //ClientMenu.processInput(input, catalog);
-            //if input == 0
-                //Ask if user wants to exit
-        //end of program
+        int inputA = -1;
+        Boolean done = false;
+        while (inputA != 0) {
+            //Integer.getInteger(String) will return null if given a letter, not error)
+            inputA = Integer.getInteger(ClientMenu.getInput());
+            ClientMenu.processInput(inputA);
 
+            //Ask if user wants to exit
+            while (!done && inputA != 0) {
+                System.out.println("Are you sure you want to exit? (Y/N)");
+                String inputB = ClientMenu.getInput();
+
+                if (inputB.equals("Y") || inputB.equals("y")) {
+                    System.out.println("Goodbye!");
+                    done = true;
+                } else if (inputB.equals("N") || inputB.equals("n")) {
+                    inputA = -1;
+                } else {
+                    System.out.println("Invalid input. Please try again.");
+                }
+
+            }
+        }
     }
 }
