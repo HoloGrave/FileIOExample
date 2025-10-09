@@ -2,11 +2,19 @@ import java.io.*;
 import java.util.ArrayList;
 import java.util.Scanner;
 
+/**
+ * Class to clean up main and contains all the functionality for the program and console menu
+ * Contains a bunch of static methods so you don't need to create an instance of the class to use them
+ * Also opens a scanner when it is created so you don't have to create one yourself
+ */
 public class ClientMenu {
     static ArrayList<MediaItem> catalog = new ArrayList<>();
     static Scanner sc = new Scanner(System.in);
 
 
+    /**
+     * Displays the menu to the user
+     */
     public static void displayMenu(){
         System.out.println(
                 "1) List all items\n" +
@@ -16,6 +24,10 @@ public class ClientMenu {
                 "0) Exit");
     };
 
+
+    /**
+     * Loads the catalog from a CSV file "catalog.csv" into the catalog ArrayList
+     */
     public static void loadCatalog(){
         try (BufferedReader br = new BufferedReader(new FileReader("catalog.csv"))){
             String curLine = br.readLine();
@@ -47,23 +59,34 @@ public class ClientMenu {
         }
     }
 
-    //String because its more versatile than just a simple int
-    // we can convert it if need be, which we do
+    /**
+     * Gets the input from the user and returns it as a string<br>
+     * Honestly realizing probably wasnt really neccessary but oh well<br>
+     * @return String input of the next line the user enters. input = sc.nextLine()
+     */
     public static String getInput(){
         String input;
         input = sc.nextLine();
         return input;
     }
 
-    //Does different things depending on the input - TODO
+    /**
+     * Processes the input from the user and does the appropriate action
+     * 1) list all items currently in the catalog arraylist<br>
+     * 2) series of prompts to the user to create an object and adds it to the catalog arraylist<br>
+     * 3) save catalog arraylist to a CSV file<br>
+     * 4) export catalog arraylist to binary file<Br>
+     * 0) Is not handled here but rather in main
+     * @param input Requires an integer input from 1-4
+     */
     public static void processInput(int input){
-        //1)list all items - TODO
+        //1)list all items
         if(input == 1){
             for(MediaItem item : catalog){
                 item.summary();
             }
         }
-        //2)add item - DONE
+        //2)add item
         if(input == 2){
             boolean done = false;
             String id;
