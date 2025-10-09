@@ -13,7 +13,7 @@ public class Book extends MediaItem{
 
     @Override
     public void summary() {
-        System.out.printf("ID: %d Title: %s Author: %s Year: %d Page Count: %d",
+        System.out.printf("ID: %s |Title: %s |Author: %s |Year: %d |Page Count: %d |\n",
                 this.id, this.title, this.author, this.year, this.pageCount);
     }
     @Override

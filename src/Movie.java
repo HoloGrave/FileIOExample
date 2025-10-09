@@ -13,7 +13,7 @@ public class Movie extends MediaItem{
 
     @Override
     public void summary() {
-        System.out.printf("ID: %d Title: %s Director: %s Year: %d Runtime in Minutes: %d",
+        System.out.printf("ID: %s |Title: %s |Director: %s |Year: %d |Runtime in Minutes: %d| \n",
                 this.id, this.title, this.director, this.year, this.runtimeMinutes);
     }
     @Override

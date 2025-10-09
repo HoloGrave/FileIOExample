@@ -13,7 +13,7 @@ public class Album extends MediaItem{
 
     @Override
     public void summary() {
-        System.out.printf("ID: %d Title: %s Artist: %s Year: %d Track Count: %d",
+        System.out.printf("ID: %s |Title: %s |Artist: %s |Year: %d |Track Count: %d| \n",
                 this.id, this.title, this.artist, this.year, this.trackCount);
     }
     @Override

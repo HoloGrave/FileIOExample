@@ -1,4 +1,6 @@
-public class MediaItem {
+import java.io.Serializable;
+
+public class MediaItem implements Serializable{
 
     String id;
     String title;

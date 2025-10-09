@@ -29,12 +29,18 @@ public class Main {
         Boolean done = false;
         while (inputA != 0) {
             ClientMenu.displayMenu();
-            //Integer.getInteger(String) will return null if given a letter, not error)
-            inputA = Integer.getInteger(ClientMenu.getInput());
-            ClientMenu.processInput(inputA);
+            //try needed due to attempting to parse a string to an int
+            //any letters will cause an exception to be thrown
+            try {
+                inputA = Integer.parseInt(ClientMenu.getInput());
+                ClientMenu.processInput(inputA);
+            }
+            catch(Exception e){
+                System.out.println("Invalid input. Please try again.");
+            }
 
             //Ask if user wants to exit
-            while (!done && inputA != 0) {
+            while (!done && inputA == 0) {
                 System.out.println("Are you sure you want to exit? (Y/N)");
                 String inputB = ClientMenu.getInput();
 

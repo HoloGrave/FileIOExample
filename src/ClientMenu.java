@@ -1,17 +1,16 @@
-import javax.print.attribute.standard.Media;
-import java.io.BufferedReader;
-import java.io.FileReader;
+import java.io.*;
 import java.util.ArrayList;
 import java.util.Scanner;
 
 public class ClientMenu {
-    static ArrayList<MediaItem> catalog;
+    static ArrayList<MediaItem> catalog = new ArrayList<>();
+    static Scanner sc = new Scanner(System.in);
 
 
     public static void displayMenu(){
         System.out.println(
                 "1) List all items\n" +
-                "2) Add item (Book/Movie/Album\n" +
+                "2) Add item (Book/Movie/Album)\n" +
                 "3) Save catalog to CSV\n" +
                 "4) Export catalog to binary file (catalog.bin)\n" +
                 "0) Exit");
@@ -52,7 +51,6 @@ public class ClientMenu {
     // we can convert it if need be, which we do
     public static String getInput(){
         String input;
-        Scanner sc = new Scanner(System.in);
         input = sc.nextLine();
         return input;
     }
@@ -82,29 +80,29 @@ public class ClientMenu {
                 int pages = Integer.parseInt(getInput());
 
                 //now we need the id to set it as
-                String newId;
+                String newId = "-1";
                 //Check how many of this item is already in the catalog for the id number
                 //Add one to that id
                 //While not done
                 while(!done) {
+                    int curId = 1;
                     //go through the catalog looking for book objects in ascending order
                     for(MediaItem item : catalog) {
-                        int curId = 1;
                         //splitting the id up into its parts
                         String[] parts = item.id.split("-");
                         //as soon as an object is not found once having gone through the entire catalog
                         //if the object is a book and the id number is the same as the slot we are looking for
-                        if(parts[0].equals("BK") && parts[1].equals(Integer.toString(curId))){
+                        if(parts[0].equals("BK") && Integer.parseInt(parts[1]) == curId ){
                             curId++;
                         }
                         else{
                             //set that id number as the current items id
-                            newId = "BK-" + Integer.toString(curId);
-                            catalog.add(new Book(newId,title,author,year,pages));
                             done = true;
-                            System.out.println("Item added!");
                         }
                     }
+                    newId = "BK-" + String.format("%03d",curId);
+                    catalog.add(new Book(newId,title,author,year,pages));
+                    System.out.println("Item added!");
                 }
             }
             else if(mediaType.equals("MV")){
@@ -119,24 +117,23 @@ public class ClientMenu {
 
                 String newId;
                 while(!done) {
+                    int curId = 1;
                     //go through the catalog looking for book objects in ascending order
                     for(MediaItem item : catalog) {
-                        int curId = 1;
                         //splitting the id up into its parts
                         String[] parts = item.id.split("-");
                         //as soon as an object is not found once having gone through the entire catalog
                         //if the object is a book and the id number is the same as the slot we are looking for
-                        if(parts[0].equals("MV") && parts[1].equals(Integer.toString(curId))){
+                        if(parts[0].equals("MV") && Integer.parseInt(parts[1]) == curId){
                             curId++;
                         }
                         else{
-                            //set that id number as the current items id
-                            newId = "MV-" + Integer.toString(curId);
-                            catalog.add(new Book(newId,title,director,year,runtime));
                             done = true;
-                            System.out.println("Item added!");
                         }
                     }
+                    newId = "MV-" + String.format("%03d",curId);
+                    catalog.add(new Movie(newId,title,director,year,runtime));
+                    System.out.println("Item added!");
                 }
             }
             else if(mediaType.equals("AL")){
@@ -151,41 +148,54 @@ public class ClientMenu {
 
                 String newId;
                 while(!done) {
+                    int curId = 1;
                     //go through the catalog looking for book objects in ascending order
                     for(MediaItem item : catalog) {
-                        int curId = 1;
                         //splitting the id up into its parts
                         String[] parts = item.id.split("-");
                         //as soon as an object is not found once having gone through the entire catalog
                         //if the object is a book and the id number is the same as the slot we are looking for
-                        if(parts[0].equals("AL") && parts[1].equals(Integer.toString(curId))){
+                        if(parts[0].equals("AL") && Integer.parseInt(parts[1]) == curId ){
                             curId++;
                         }
                         else{
-                            //set that id number as the current items id
-                            newId = "AL-" + Integer.toString(curId);
-                            catalog.add(new Book(newId,title,artist,year,tracks));
                             done = true;
-                            System.out.println("Item added!");
                         }
                     }
+                    newId = "AL-" + String.format("%03d",curId);
+                    catalog.add(new Album(newId,title,artist,year,tracks));
+                    System.out.println("Item added!");
                 }
             }
             else{
                 System.out.println("Invalid media type");
             }
         }
-        //3)save catalog to CSV - TODO
+        //3)save catalog to CSV - DONE
         if(input == 3){
             System.out.println("Saving catalog to CSV...");
+            try(BufferedWriter bw = new BufferedWriter(new FileWriter("catalog.csv"))){
+                for(MediaItem item : catalog) {
+                    bw.write(item.write());
+                    bw.newLine();
+                }
+            }
+            catch(Exception e){
+                System.out.println("Error writing to file" + e.getMessage());
+            }
         }
-        //4)export catalog to binary file - TODO
+        //4)export catalog to binary file - DONE
         if(input == 4){
             System.out.println("Exporting catalog to binary file...");
-        }
-        //no need for 0 as it will be handled in main
-        else if(input != 0){
-            System.out.println("Invalid input");
+            try(//try with resources
+                    FileOutputStream fos = new FileOutputStream("data.bin");
+                    ObjectOutputStream is = new ObjectOutputStream(fos)
+            ){
+                is.writeObject(catalog);
+            }
+            catch (Exception e) {
+                System.out.println("Error writing to file" + e.getMessage());;
+            }
         }
     }
 
